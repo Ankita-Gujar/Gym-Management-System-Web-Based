@@ -1,0 +1,46 @@
+{% extends "core/base.html" %}
+{% block title %}Members · Gym Management{% endblock %}
+{% block content %}
+<div class="head-row">
+  <h2>All Members <small>({{ members|length }})</small></h2>
+  <a class="btn primary" href="{% url 'member_add' %}">+ New Member</a>
+</div>
+
+<form method="get" class="search">
+  <input type="text" name="q" value="{{ q }}" placeholder="Search by name, email or contact…">
+  <button class="btn primary" type="submit">Search</button>
+  {% if q %}<a class="btn" href="{% url 'member_list' %}">Clear</a>{% endif %}
+</form>
+<input type="text" class="live-filter" data-filter-table="#members" placeholder="Quick filter this page…">
+
+<div class="table-wrap">
+<table id="members">
+  <thead><tr>
+    <th>#</th><th>Name</th><th>Contact</th><th>Plan</th><th>Joined</th><th>Expires</th><th>Status</th><th>Actions</th>
+  </tr></thead>
+  <tbody>
+  {% for m in members %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ m.full_name }}<br><small>{{ m.email }}</small></td>
+      <td>{{ m.contact }}</td>
+      <td>{{ m.membership }}<br><small>{{ m.time_slot }}</small></td>
+      <td>{{ m.join_date }}</td>
+      <td>{{ m.expiry_date }}</td>
+      <td>
+        {% if not m.is_active %}<span class="tag bad">Expired</span>
+        {% elif m.expiring_soon %}<span class="tag warn">Expiring ({{ m.days_left }}d)</span>
+        {% else %}<span class="tag good">Active</span>{% endif %}
+      </td>
+      <td class="row-actions">
+        <a href="{% url 'member_edit' m.pk %}">Edit</a>
+        <a href="{% url 'member_delete' m.pk %}" class="del">Delete</a>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="8" class="muted center">No members found.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

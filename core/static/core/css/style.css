@@ -1,0 +1,348 @@
+:root{--bg:#f3f4fb;--side:#2b2160;--accent:#3a2d8f;--text:#1f2340;--muted:#7a7f9a;
+--good:#1e9e5a;--bad:#d64545;--warn:#e69a1c;--radius:12px}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:230px;background:var(--side);color:#fff;display:flex;flex-direction:column;padding:20px 12px;position:sticky;top:0;height:100vh}
+.brand{font-size:1.4rem;font-weight:700;padding:0 10px 20px}
+.sidebar nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.sidebar nav a{color:#d9d6f5;padding:11px 14px;border-radius:8px}
+.sidebar nav a:hover,.sidebar nav a.active{background:rgba(255,255,255,.15);color:#fff}
+.logout button{width:100%;background:rgba(255,255,255,.12);color:#fff;border:0;padding:11px;border-radius:8px;cursor:pointer;font-size:.9rem}
+.logout button:hover{background:var(--bad)}
+.content{flex:1;padding:28px 34px;min-width:0}
+h2{margin:0 0 18px} h3{margin:24px 0 12px;color:#444}
+h2 small{color:var(--muted);font-weight:400;font-size:.9rem}
+.cards{display:flex;gap:18px;flex-wrap:wrap}
+.card{flex:1;min-width:190px;background:#fff;border-radius:var(--radius);padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);border-top:4px solid var(--accent)}
+.card span{display:block;color:var(--muted);font-size:.9rem;margin-bottom:8px}
+.card strong{font-size:2rem}
+.card.good{border-color:var(--good)}.card.bad{border-color:var(--bad)}.card.warn{border-color:var(--warn)}
+.cards.small .card strong{font-size:1.5rem}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+.panel{background:#fff;border-radius:var(--radius);padding:22px;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.panel h3{margin-top:0}
+.bar-row{display:flex;align-items:center;gap:10px;margin:12px 0}
+.bar-row span{width:80px}.bar{flex:1;height:12px;background:#e8e9f5;border-radius:6px;overflow:hidden}
+.fill{height:100%;background:var(--accent);width:0;transition:width .8s ease}
+.recent{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #eee}
+.recent small{color:var(--muted)}
+.head-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.btn{display:inline-block;padding:9px 18px;border-radius:8px;border:1px solid #ccd;background:#fff;color:var(--text);cursor:pointer;font-size:.92rem}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.danger{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.full{width:100%;padding:12px}
+.btn:hover{opacity:.9}
+.search{display:flex;gap:8px;margin:14px 0 8px}
+.search input,.live-filter{padding:10px 14px;border:1px solid #ccd;border-radius:8px;font-size:.95rem}
+.search input{flex:1}.live-filter{width:100%;max-width:340px;margin-bottom:12px}
+.table-wrap{overflow-x:auto;background:#fff;border-radius:var(--radius);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid #eef;font-size:.92rem;vertical-align:top}
+th{background:#ecebf8;color:#443;white-space:nowrap}
+tr:hover td{background:#fafaff}
+td small{color:var(--muted)}
+.center{text-align:center}.muted{color:var(--muted)}
+.tag{padding:3px 10px;border-radius:20px;font-size:.78rem;color:#fff;white-space:nowrap}
+.tag.good{background:var(--good)}.tag.bad{background:var(--bad)}.tag.warn{background:var(--warn)}
+.row-actions{white-space:nowrap}.row-actions a{margin-right:10px}.row-actions .del,.del{color:var(--bad)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 24px;max-width:860px}
+.form-grid .alert,.form-grid .actions{grid-column:1/-1}
+.field{display:flex;flex-direction:column;margin-bottom:12px}
+.field label{font-size:.85rem;margin-bottom:5px;color:#555}
+input,select,textarea{padding:10px 12px;border:1px solid #bbc;border-radius:8px;font:inherit;width:100%}
+input:focus,select:focus,textarea:focus{outline:2px solid #8f86e0;border-color:transparent}
+.err{color:var(--bad);margin-top:4px}
+.actions{display:flex;gap:10px;margin-top:8px}
+.alert{padding:12px 16px;border-radius:8px;margin-bottom:14px;background:#e3e6ff}
+.alert.success{background:#dcf5e7;color:#14633a}.alert.error{background:#fde3e3;color:#8a2020}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#2b2160,#6a4fd6)}
+.auth-card{background:#fff;width:100%;max-width:400px;padding:34px;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.25)}
+.auth-card h1{margin:0 0 6px;text-align:center}.auth-card p.muted{text-align:center;margin-top:0}
+.links{text-align:center;margin-top:16px;font-size:.9rem}
+@media(max-width:800px){.layout{flex-direction:column}.sidebar{width:100%;height:auto;position:static}
+.sidebar nav{flex-direction:row;flex-wrap:wrap}.two-col,.form-grid{grid-template-columns:1fr}.content{padding:18px}}
+
+
+/* =================================
+   IRONHUB LOGIN PAGE
+================================= */
+
+.auth-wrap {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-center;
+    padding: 40px 7%;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #160d28;
+}
+
+/* Gym background image */
+.auth-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+
+    background-image: url("/static/core/images/Purple-Lit%20Dumbbell%20Workout.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Dark overlay */
+.auth-wrap::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+        90deg,
+        rgba(18, 10, 35, 0.25) 0%,
+        rgba(18, 10, 35, 0.08) 55%,
+        rgba(18, 10, 35, 0.25) 100%
+    );
+}
+
+/* Login card */
+.auth-card {
+    width: 100%;
+    max-width: 420px;
+    padding: 38px 34px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.97);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    position: relative;
+    z-index: 1;
+}
+
+/* Logo */
+.login-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+}
+
+.ih-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #5b36b5;
+    color: #fff;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.login-logo h1 {
+    margin: 0;
+    color: #201333;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.login-logo h1 span {
+    color: #7048ce;
+}
+
+.brand-tagline {
+    text-align: center;
+    color: #777080;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin: 12px 0 22px;
+}
+
+.login-divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 18px 0;
+    color: #7048ce;
+}
+
+.login-divider span {
+    flex: 1;
+    height: 1px;
+    background: #e8e2f1;
+}
+
+.login-divider b {
+    font-size: 14px;
+}
+
+.auth-card h2 {
+    color: #211532;
+    text-align: center;
+    margin: 0 0 8px;
+    font-size: 25px;
+}
+
+.auth-card p.muted {
+    color: #817b8a;
+    text-align: center;
+    margin: 0 0 24px;
+}
+
+/* Login button */
+.login-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px;
+    border: none;
+    border-radius: 9px;
+    background: #6841bd;
+    color: #fff;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.login-btn:hover {
+    background: #4f2c9e;
+    transform: translateY(-1px);
+}
+
+/* Links */
+.auth-card .links {
+    text-align: center;
+    margin-top: 22px;
+    font-size: 13px;
+}
+
+.auth-card .links a {
+    color: #6841bd;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.auth-card .links a:hover {
+    text-decoration: underline;
+}
+
+.login-footer {
+    border-top: 1px solid #eee9f4;
+    padding-top: 16px;
+    margin-top: 22px;
+    text-align: center;
+    color: #9992a3;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+/* Mobile responsive */
+@media (max-width: 600px) {
+    .auth-wrap {
+        justify-content: center;
+        padding: 20px;
+    }
+
+    .auth-card {
+        max-width: 100%;
+        padding: 30px 24px;
+    }
+
+    .login-logo h1 {
+        font-size: 25px;
+    }
+}
+/* soft purple glow around the card */
+.login-card {
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    box-shadow:
+        0 20px 60px rgba(0, 0, 0, 0.45),
+        0 0 40px rgba(124, 58, 237, 0.35);
+}
+
+/* gradient button with glow */
+.login-card .login-btn {
+    background: linear-gradient(90deg, #7c3aed 0%, #5b21b6 100%);
+    box-shadow: 0 10px 24px rgba(124, 58, 237, 0.45);
+}
+.login-card .login-btn:hover {
+    background: linear-gradient(90deg, #8b5cf6 0%, #6d28d9 100%);
+    box-shadow: 0 14px 30px rgba(124, 58, 237, 0.6);
+}
+
+/* purple focus ring on inputs */
+.login-card input:focus {
+    outline: none;
+    border-color: #7c3aed;
+    box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.18);
+}
+
+/* ============ SIDEBAR (IronHub) ============ */
+.sidebar {
+    background: linear-gradient(180deg, #1a0f3d 0%, #2b2160 100%);
+}
+
+/* brand */
+.side-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px 22px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #fff;
+}
+.side-brand b { color: #a78bfa; }
+.side-logo {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #7c3aed, #5b21b6);
+    color: #fff;
+    font-size: .95rem;
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.45);
+}
+
+/* nav links with icons */
+.sidebar nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: background .2s, border-color .2s;
+}
+.sidebar nav a i {
+    width: 20px;
+    text-align: center;
+    font-size: 1rem;
+    color: #a78bfa;
+}
+.sidebar nav a:hover {
+    background: rgba(255, 255, 255, .1);
+}
+.sidebar nav a.active {
+    background: rgba(124, 58, 237, .35);
+    border-left-color: #a78bfa;
+    color: #fff;
+}
+.sidebar nav a.active i {
+    color: #fff;
+}
+
+/* logout */
+.logout button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}

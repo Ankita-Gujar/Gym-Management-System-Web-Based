@@ -1,0 +1,15 @@
+{% extends "core/base.html" %}
+{% block title %}Sign up · Gym Management{% endblock %}
+{% block auth %}
+<div class="auth-wrap">
+  <div class="auth-card">
+    <h1>Create Account</h1>
+    <form method="post" novalidate>
+      {% csrf_token %}
+      {% include "core/_form_fields.html" %}
+      <button class="btn primary full" type="submit">Sign up</button>
+    </form>
+    <p class="links">Already registered? <a href="{% url 'login' %}">Login</a></p>
+  </div>
+</div>
+{% endblock %}

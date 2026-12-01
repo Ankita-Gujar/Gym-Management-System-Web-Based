@@ -1,0 +1,25 @@
+{% extends "core/base.html" %}
+{% block title %}Equipment · Gym Management{% endblock %}
+{% block content %}
+<div class="head-row">
+  <h2>Equipment <small>({{ items|length }})</small></h2>
+  <a class="btn primary" href="{% url 'equipment_add' %}">+ Add Equipment</a>
+</div>
+<input type="text" class="live-filter" data-filter-table="#equipment" placeholder="Quick filter…">
+<div class="table-wrap">
+<table id="equipment">
+  <thead><tr><th>#</th><th>Name</th><th>Description</th><th>Muscles used</th><th>Delivered</th><th>Cost (₹)</th><th></th></tr></thead>
+  <tbody>
+  {% for e in items %}
+    <tr>
+      <td>{{ forloop.counter }}</td><td>{{ e.equipment_name }}</td><td>{{ e.description }}</td>
+      <td>{{ e.muscles_used }}</td><td>{{ e.delivery_date }}</td><td>{{ e.cost }}</td>
+      <td class="row-actions"><a class="del" href="{% url 'equipment_delete' e.pk %}">Delete</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="7" class="muted center">No equipment added yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends "core/base.html" %}
+{% load static %}
+
+{% block title %}IRONHUB | Fee Payments{% endblock %}
+
+{% block content %}
+<div class="head-row">
+    <h2>Fee Payments & Billing <small>Track member dues and financial history</small></h2>
+    <a href="{% url 'payment_add' %}" class="btn primary">+ Record Payment</a>
+</div>
+
+<div class="panel" style="margin-top: 20px; padding: 20px; display: flex; justify-content: space-between; align-items: center;">
+    <div>
+        <h4 style="margin: 0; color: #6b7280; font-size: 0.85rem; font-weight: 600;">TOTAL GYM REVENUE</h4>
+        <h2 style="margin: 5px 0 0 0; color: #7c3aed; font-size: 1.8rem;">₹{{ total_revenue }}</h2>
+    </div>
+    <div style="background: rgba(124, 58, 237, 0.1); width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #7c3aed; font-size: 1.2rem;">
+        <i class="fa-solid fa-wallet"></i>
+    </div>
+</div>
+
+<div class="table-wrap" style="margin-top: 20px;">
+    <table>
+        <thead>
+            <tr>
+                <th>Member Name</th>
+                <th>Amount Paid</th>
+                <th>Payment Date</th>
+                <th>Payment Method</th>
+                <th>Notes</th>
+                <th style="text-align: right;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for payment in payments %}
+            <tr>
+                <td><strong>{{ payment.member.full_name }}</strong></td>
+                <td>₹{{ payment.amount }}</td>
+                <td>{{ payment.payment_date }}</td>
+                <td><span class="tag good">{{ payment.payment_method }}</span></td>
+                <td class="muted">{{ payment.notes|default:"-" }}</td>
+                <td style="text-align: right;">
+                    <a href="{% url 'payment_delete' payment.pk %}" class="btn danger sm" style="padding: 4px 8px; font-size: 0.8rem;">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" class="center muted" style="padding: 30px;">No payment records found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

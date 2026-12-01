@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Gym Management System{% endblock %}</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}?v=5">
+  {% block extra_head %}{% endblock %}
+</head>
+<body>
+{% if user.is_authenticated %}
+<div class="layout">
+  <aside class="sidebar">
+    <div class="side-brand">
+      <div class="side-logo">IH</div>
+      <span>IRON<b>HUB</b></span>
+    </div>
+
+    <nav>
+      <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+        <i class="fa-solid fa-chart-pie"></i> Dashboard
+      </a>
+      <a href="{% url 'member_add' %}" class="{% if request.resolver_match.url_name == 'member_add' %}active{% endif %}">
+        <i class="fa-solid fa-user-plus"></i> New Member
+      </a>
+      <a href="{% url 'member_list' %}" class="{% if request.resolver_match.url_name == 'member_list' %}active{% endif %}">
+        <i class="fa-solid fa-users"></i> All Members
+      </a>
+      <a href="{% url 'staff_list' %}" class="{% if 'staff' in request.resolver_match.url_name %}active{% endif %}">
+        <i class="fa-solid fa-id-badge"></i> Staff
+      </a>
+      <a href="{% url 'equipment_list' %}" class="{% if 'equipment' in request.resolver_match.url_name %}active{% endif %}">
+        <i class="fa-solid fa-dumbbell"></i> Equipment
+      </a>
+      <a href="{% url 'payment_list' %}" class="{% if 'payment' in request.resolver_match.url_name %}active{% endif %}">
+        <i class="fa-solid fa-file-invoice-dollar"></i> Billing & Fees
+      </a>
+    </nav>
+
+    <form method="post" action="{% url 'logout' %}" class="logout">
+      {% csrf_token %}
+      <button type="submit">
+        <i class="fa-solid fa-right-from-bracket"></i> Logout ({{ user.username }})
+      </button>
+    </form>
+  </aside>
+
+  <main class="content">
+    {% include "core/_messages.html" %}
+    {% block content %}{% endblock %}
+  </main>
+</div>
+{% else %}
+  {% block auth %}{% endblock %}
+{% endif %}
+<script src="{% static 'core/js/app.js' %}"></script>
+</body>
+</html>

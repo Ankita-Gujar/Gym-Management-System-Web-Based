@@ -1,0 +1,26 @@
+{% extends "core/base.html" %}
+{% block title %}Staff · Gym Management{% endblock %}
+{% block content %}
+<div class="head-row">
+  <h2>Staff <small>({{ staff|length }})</small></h2>
+  <a class="btn primary" href="{% url 'staff_add' %}">+ New Staff</a>
+</div>
+<input type="text" class="live-filter" data-filter-table="#staff" placeholder="Quick filter…">
+<div class="table-wrap">
+<table id="staff">
+  <thead><tr><th>#</th><th>Name</th><th>Gender</th><th>Email</th><th>Contact</th><th>Joined</th><th>Location</th><th></th></tr></thead>
+  <tbody>
+  {% for s in staff %}
+    <tr>
+      <td>{{ forloop.counter }}</td><td>{{ s.full_name }}</td><td>{{ s.gender }}</td>
+      <td>{{ s.email }}</td><td>{{ s.contact }}</td><td>{{ s.join_date }}</td>
+      <td>{{ s.city }}, {{ s.state }}</td>
+      <td class="row-actions"><a class="del" href="{% url 'staff_delete' s.pk %}">Delete</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="8" class="muted center">No staff added yet.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+</div>
+{% endblock %}

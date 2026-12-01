@@ -1,0 +1,39 @@
+{% extends "core/base.html" %}
+{% block title %}Dashboard · Gym Management{% endblock %}
+{% block content %}
+<h2>Dashboard</h2>
+<div class="cards">
+  <div class="card"><span>Total Members</span><strong>{{ total }}</strong></div>
+  <div class="card good"><span>Active Members</span><strong>{{ active }}</strong></div>
+  <div class="card bad"><span>Inactive Members</span><strong>{{ inactive }}</strong></div>
+</div>
+
+<h3>Today's Overview</h3>
+<div class="cards small">
+  <div class="card warn"><span>Expiring in 7 days</span><strong>{{ expiring }}</strong></div>
+  <div class="card"><span>Joined Today</span><strong>{{ joined_today }}</strong></div>
+  <div class="card"><span>Staff</span><strong>{{ staff_count }}</strong></div>
+  <div class="card"><span>Equipment ({{ equipment_count }})</span><strong>₹{{ equipment_cost|floatformat:0 }}</strong></div>
+</div>
+
+<div class="two-col">
+  <div class="panel">
+    <h3>Members by plan</h3>
+    {% for plan, count in plan_counts %}
+      <div class="bar-row">
+        <span>{{ plan }}</span>
+        <div class="bar"><div class="fill" data-value="{{ count }}" data-total="{{ total }}"></div></div>
+        <b>{{ count }}</b>
+      </div>
+    {% endfor %}
+  </div>
+  <div class="panel">
+    <h3>Recently joined</h3>
+    {% for m in recent_members %}
+      <div class="recent"><span>{{ m.full_name }}</span><small>{{ m.membership }} · {{ m.join_date }}</small></div>
+    {% empty %}
+      <p class="muted">No members yet.</p>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}
