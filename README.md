@@ -1,8 +1,5 @@
 # Gym Management System (Django + SQLite)
 
-MCA-I project built only with the allowed stack:
-Frontend: HTML, CSS, JavaScript | Backend: Python + Django | Database: SQLite
-
 ## Features
 - Login, Signup, Forgot password (username + email check), Logout
 - Dashboard: total / active / inactive members, expiring in 7 days, joined today, staff and equipment count, plan-wise bars
